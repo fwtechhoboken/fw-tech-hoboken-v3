@@ -1367,7 +1367,7 @@
   .trk-steps li.done::before { background: #4fe08a; border-color: #4fe08a; box-shadow: inset 0 0 0 3px rgb(var(--slab)); }
   .trk-steps li.now { color: rgb(var(--ink)); border-color: rgb(var(--brass)); box-shadow: 0 0 0 1px rgb(var(--brass)), 0 0 24px -6px rgb(var(--brass) / .6); }
   .trk-steps li.now::before { border-color: rgb(var(--brass)); background: rgb(var(--brass)); animation: trkPulse 1.4s ease-in-out infinite; }
-  .trk-steps li.pnr::after { content: 'Point of no return'; display: block; margin-top: 6px; font: 700 10.5px 'JetBrains Mono', monospace; letter-spacing: .06em; text-transform: uppercase; color: #ef4444; }
+  .trk-steps li.pnr::after { content: 'Cancel window closes'; display: block; margin-top: 6px; font: 700 10.5px 'JetBrains Mono', monospace; letter-spacing: .06em; text-transform: uppercase; color: #ef4444; }
   .trk-steps li.pnr::before { border-radius: 2px; transform: rotate(45deg); border-color: #ef4444; }
   .trk-steps li.pnr.done::before { background: #ef4444; }
   .trk-steps li.heads { color: #f5b70f; }
@@ -1590,13 +1590,9 @@
         <h2 class="trk-now" id="trk-now">-</h2>
         <p class="trk-desc" id="trk-desc"></p>
         <div class="trk-heads" id="trk-heads" hidden>
-          <b>Point of no return in <span id="trk-count">about 15 minutes</span></b>
+          <b>Cancel window closes in <span id="trk-count">-</span></b>
           <span id="trk-eta"></span>
-          <span>Before it, you can still cancel for a full cash refund by replying CANCEL to the heads-up email. If you don't reply, the job keeps going.</span>
-        </div>
-        <div class="trk-delay" id="trk-delay" hidden>
-          <b>Delayed for a short period. Nothing broke.</b>
-          <span>The point of no return may be later than planned due to the delay.</span>
+          <span>Until then, you can cancel for a full refund here or by replying CANCEL to the start date email. Once work starts, payment is final.</span>
         </div>
         <div class="trk-note" id="trk-note" hidden><span>Note from FW Tech</span><p id="trk-note-text"></p></div>
         <dl class="trk-facts">
@@ -1609,7 +1605,7 @@
 
     <section class="trk-cancel" id="trk-cancel" hidden>
       <h2 class="trk-h2" id="trk-cancel-h" hidden>Changed your mind?</h2>
-      <p class="trk-desc" id="trk-cancel-d">You can cancel right here for a full refund, any time before the point of no return.</p>
+      <p class="trk-desc" id="trk-cancel-d">You can cancel right here for a full refund, any time before work starts.</p>
       <div id="trk-cancel-slot"></div>
     </section>
 
@@ -1619,8 +1615,8 @@
     </section>
 
     <section class="trk-proof" id="trk-proof" hidden>
-      <h2 class="trk-h2">Proof at the point of no return</h2>
-      <figure><img id="trk-photo" alt="Photo of your laptop at the point of no return, with its flight number tag in frame" loading="lazy"><figcaption>Real photo, taken at the step marked with the diamond. Look for your number on the tape.</figcaption></figure>
+      <h2 class="trk-h2">Photo from the bench</h2>
+      <figure><img id="trk-photo" alt="Photo of your laptop with its flight number tag in frame" loading="lazy"><figcaption>Real photo of your laptop. Look for your number on the tape.</figcaption></figure>
     </section>
 
     <section class="trk-demo" id="trk-demo" hidden>
@@ -2828,7 +2824,7 @@
       </details>
       <details class="notice plate">
         <summary class="flex items-center justify-between gap-6 p-6 md:p-7"><span class="wide font-extrabold text-lg">5. Refunds</span><span class="chev display text-2xl brass-text">+</span></summary>
-        <div class="px-6 md:px-7 pb-7 text-dim leading-relaxed max-w-[70ch]"><p>Before work starts, you can cancel for a full refund. You'll get an email with your scheduled start time ahead of time, so reply CANCEL before then. Once work starts, payment is final.</p>
+        <div class="px-6 md:px-7 pb-7 text-dim leading-relaxed max-w-[70ch]"><p>Before work starts, you can cancel for a full refund. You'll get an email with your start date ahead of time. Reply CANCEL by 11:59 PM the night before. Once work starts, payment is final.</p>
           <p class="mt-3">If FW Tech can't finish the job, you get a full refund, at any point.</p></div>
       </details>
 
@@ -4319,7 +4315,7 @@
     }
     if (!open && left <= 0 && CX.state !== 'done' && CX.state !== 'sending') {
       clearInterval(CX.tick);
-      cxSet('expired', CX.rec && CX.rec.tracker ? 'The cancel window closed at the point of no return, so the job will be finished.' : 'The 2 minute window closed. If anything changed, just email me.');
+      cxSet('expired', CX.rec && CX.rec.tracker ? 'The cancel window closed when work started, so the job will be finished.' : 'The 2 minute window closed. If anything changed, just email me.');
       if (window.FWInd) window.FWInd.onReached(CX.rec && CX.rec.kind);
     }
   };
@@ -4387,9 +4383,9 @@
       cxMarkCancelled();
     } catch (err) {
       if (isInd) ovrStop('fail');
-      if (tracker && /past_point|window_closed|not_active/.test(String(err.message))) {
+      if (tracker && /work_started|window_closed|not_active/.test(String(err.message))) {
         clearInterval(CX.tick);
-        cxSet('expired', 'Too late to cancel here. The point of no return already passed, so the job will be finished.');
+        cxSet('expired', 'Too late to cancel here. Work already started, so the job will be finished.');
         return;
       }
       const mail = `mailto:${BOOKING_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
@@ -4443,7 +4439,7 @@
   window.FWCancel = {
     start: startCancel,
     state: () => CX.state,
-    // the tracker's cancel window runs until the point of no return; a delay pushes it back
+    // the tracker's cancel window runs until the night before the start date; a new date moves it
     setDeadline: (ms) => {
       if (!CX.rec || !CX.rec.tracker || CX.state === 'done' || CX.state === 'sending') return;
       CX.deadline = ms || Infinity;
@@ -5104,7 +5100,7 @@
   const KEY = String(P.get('t') || P.get('key') || '').trim();
   const DEMO = KEY.toLowerCase() === 'demo' || String(P.get('track') || '').toUpperCase() === 'DEMO';
   const ENDPOINT = window.FW_ENDPOINT;
-  const HEADSUP = 'Point of no return ahead';
+  const RETURNED = 'Returned (full refund)';
   const $ = (id) => document.getElementById(id);
   const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches || root.dataset.calm === 'on' || !window.gsap;
 
@@ -5128,10 +5124,9 @@
   };
   const DESC = {
     'Awaiting drop-off': "Waiting at the gate. Your laptop hasn't been dropped off yet.",
-    'Checked in': 'Checked in and tagged with your flight number. Work starts soon.',
+    'Checked in': 'Checked in and tagged with your flight number. Work starts on the date in your email.',
     'Case off': 'The bottom panel is coming off so the inside can be reached.',
     'Fans and heatsink cleaning': 'Dust is being blown out of the fan and the heatsink fins.',
-    [HEADSUP]: 'Coming up on the point of no return. Check your email for the heads-up.',
     'Old paste removed': 'The heatsink is off and the old, dried thermal paste is being cleaned off the chip.',
     'New paste applied': 'Fresh thermal paste is going on, so heat can move off the chip again.',
     'Reassembled': 'Everything is going back together, screw by screw.',
@@ -5139,7 +5134,8 @@
     'Testing': 'Running it to check temperatures and fan noise.',
     'Ready for pickup': 'Done and ready. Reply to the email to set up the handoff.',
     'Landed': 'Back with you. Thanks for flying FW Tech.',
-    'Cancelled': 'This flight was cancelled. Nothing is owed.'
+    'Cancelled': 'This flight was cancelled. Nothing is owed.',
+    [RETURNED]: "This one couldn't be finished safely. It was put back together and you get a full refund. Reply to the email to set up the handoff."
   };
 
   /* ---------------- the animated scene ---------------- */
@@ -5158,17 +5154,17 @@
     S('tv-tag-text').textContent = code || '';
     if (g) g.set(['#tv-tag', '#tv-check', '#tv-cancel', '#tv-panel', '#tv-paste-old', '#tv-dust > circle', '#tv-smudge > circle', '#tv-screws > g', '#tv-cloth', '#tv-brush', '#tv-shine', '#tv-warn', '#tv-wait', '#tv-puffs'], { clearProps: 'all' });
 
-    const closed = ['Awaiting drop-off', 'Checked in', 'Ready for pickup', 'Landed', 'Cancelled'].includes(stage);
+    const closed = ['Awaiting drop-off', 'Checked in', 'Ready for pickup', 'Landed', 'Cancelled', RETURNED].includes(stage);
     const open = ['Exterior cleaning', 'Testing'].includes(stage);
     show('tv-closed', closed); show('tv-open', open); show('tv-inside', !closed && !open);
     show('tv-tag', stage !== 'Awaiting drop-off'); show('tv-wait', stage === 'Awaiting drop-off');
     show('tv-check', stage === 'Ready for pickup' || stage === 'Landed'); show('tv-cancel', stage === 'Cancelled');
     const lifted = stage === 'Old paste removed' || stage === 'New paste applied';
     show('tv-panel', stage === 'Case off' || stage === 'Reassembled');
-    show('tv-paste-old', stage === 'Old paste removed' || ['Case off', 'Fans and heatsink cleaning', HEADSUP].includes(stage));
+    show('tv-paste-old', stage === 'Old paste removed' || ['Case off', 'Fans and heatsink cleaning'].includes(stage));
     show('tv-paste-new', stage === 'New paste applied' || stage === 'Reassembled');
     show('tv-dust', stage === 'Fans and heatsink cleaning' || stage === 'Case off'); show('tv-air', stage === 'Fans and heatsink cleaning');
-    show('tv-warn', stage === HEADSUP); show('tv-scraper', stage === 'Old paste removed'); show('tv-syringe', stage === 'New paste applied');
+    show('tv-warn', false); show('tv-scraper', stage === 'Old paste removed'); show('tv-syringe', stage === 'New paste applied');
     show('tv-smudge', stage === 'Exterior cleaning'); show('tv-shine', stage === 'Exterior cleaning'); show('tv-cloth', stage === 'Exterior cleaning'); show('tv-brush', stage === 'Exterior cleaning');
     show('tv-graph', stage === 'Testing');
 
@@ -5206,11 +5202,6 @@
         ambient.push(g.to('#tv-puffs', { opacity: .15, duration: .12, yoyo: true, repeat: -1 }));
         tl.to('#tv-dust > circle', { x: () => -40 - Math.random() * 90, y: () => Math.random() * 60 - 30, opacity: 0, duration: 1.1, stagger: .14, ease: 'power2.out' })
           .to({}, { duration: .6 });
-        break;
-      case HEADSUP:
-        spin('#tv-blades', 3, '214 248');
-        spin('#tv-warn circle', 14, '302 142');
-        tl.to('#tv-warn', { opacity: .35, duration: .7, yoyo: true, repeat: 1, ease: 'sine.inOut' });
         break;
       case 'Old paste removed':
         tl.to('#tv-scraper', { x: 318, duration: .45, yoyo: true, repeat: 5, ease: 'sine.inOut' })
@@ -5280,12 +5271,14 @@
     $('trk-sub').textContent = [d.laptop, d.services].filter(Boolean).join(' · ');
     const st = $('trk-status'); st.hidden = false; st.dataset.s = d.status; st.textContent = skin.status[d.status] || d.status;
     const stage = d.status === 'Cancelled' ? 'Cancelled' : d.stage;
-    $('trk-now').textContent = stage === HEADSUP ? 'Point of no return coming up' : stage;
+    $('trk-now').textContent = stage;
     $('trk-desc').textContent = DESC[stage] || '';
-    $('trk-heads').hidden = stage !== HEADSUP;
-    const beforePnr = d.stages.indexOf(stage) !== -1 && d.stages.indexOf(stage) < d.stages.indexOf(d.pnr);
-    $('trk-delay').hidden = !(d.delay > 0 && beforePnr && d.status === 'Active');
-    $('trk-eta').textContent = d.pnrAt ? 'Around ' + new Date(d.pnrAt).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) + (d.delay > 0 ? ', updated for the delay.' : '.') : '';
+    $('trk-heads').hidden = !(d.cancelBy && d.canCancel);
+    if (d.startDate) {
+      const day = new Date(d.startDate + 'T12:00:00'), eve = new Date(day.getTime() - 86400000);
+      const f = (x) => x.toLocaleDateString([], { weekday: 'long', month: 'short', day: 'numeric' });
+      $('trk-eta').textContent = 'Work starts ' + f(day) + '. Cancel by 11:59 PM on ' + f(eve) + '.';
+    } else $('trk-eta').textContent = '';
     tick();
     const note = d.status === 'Unconfirmed' ? 'Check your email and tap the confirm link. Your request reaches FW Tech once it is confirmed.'
       : d.confirmed ? 'Confirmed. Your request is in, and you will get a reply by email before you bring anything over.' : d.note;
@@ -5297,9 +5290,8 @@
     $('trk-steps').innerHTML = '';
     d.stages.forEach((name, i) => {
       const li = document.createElement('li');
-      li.textContent = name === HEADSUP ? 'Heads-up email' : name;
-      if (name === d.pnr) li.classList.add('pnr');
-      if (name === HEADSUP) li.classList.add('heads');
+      li.textContent = name;
+      if (name === d.workStage) li.classList.add('pnr');
       if (landed || (cur !== -1 && i < cur)) li.classList.add('done');
       if (!landed && i === cur) { li.classList.add('now'); li.setAttribute('aria-current', 'step'); }
       $('trk-steps').appendChild(li);
@@ -5318,14 +5310,13 @@
   window.addEventListener('fw:trackercancel', () => { cancelledHere = true; if (!DEMO) setTimeout(load, 1500); });
   function cancelPanel(d, stage) {
     const box = $('trk-cancel'), C = window.FWCancel;
-    const i = d.stages.indexOf(stage), beforePnr = i !== -1 && i < d.stages.indexOf(d.pnr);
-    const open = (d.status === 'Active' || d.status === 'Unconfirmed') && beforePnr;
+    const open = !!d.canCancel;
     box.hidden = !(open || cancelledHere);
     if (!C || (!open && !cancelledHere)) return;
-    const deadline = d.pnrAt ? new Date(d.pnrAt).getTime() : 0;
+    const deadline = d.cancelBy ? new Date(d.cancelBy).getTime() : 0;
     $('trk-cancel-d').textContent = deadline
-      ? 'The point of no return is coming up. Cancel here before the timer runs out for a full refund.'
-      : 'You can cancel right here for a full refund, any time before the point of no return.';
+      ? 'Cancel here before 11:59 PM the night before your start date for a full refund.'
+      : 'You can cancel right here for a full refund, any time before work starts.';
     if (!cxStarted) {
       const panel = document.querySelector(skin.panel);
       if (!panel) return;
@@ -5336,16 +5327,16 @@
       C.setDeadline(deadline);
     }
     const sub = document.querySelector(`#trk-cancel-slot .cx-sub`);
-    if (sub) sub.innerHTML = deadline ? 'Window closes at the point of no return: <b class="cx-time"></b>' : 'Open until the point of no return';
+    if (sub) sub.innerHTML = deadline ? 'Window closes in <b class="cx-time"></b>' : 'Open until work starts';
   }
 
   function tick() {
     const el = $('trk-count'); if (!el || !last) return;
-    if (!last.pnrAt) { el.textContent = 'about 15 minutes'; return; }
-    const ms = new Date(last.pnrAt).getTime() - Date.now();
-    if (ms <= 0) { el.textContent = 'any moment now'; return; }
-    const m = Math.floor(ms / 60000), sec = Math.floor(ms / 1000) % 60;
-    el.textContent = m + ':' + String(sec).padStart(2, '0');
+    if (!last.cancelBy) { el.textContent = '-'; return; }
+    const ms = new Date(last.cancelBy).getTime() - Date.now();
+    if (ms <= 0) { el.textContent = 'now'; return; }
+    const dd = Math.floor(ms / 86400000), h = Math.floor(ms / 3600000) % 24, m = Math.floor(ms / 60000) % 60, sec = Math.floor(ms / 1000) % 60;
+    el.textContent = dd ? dd + 'd ' + h + 'h' : (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(sec).padStart(2, '0');
   }
   setInterval(tick, 1000);
 
@@ -5373,23 +5364,20 @@
 
   /* ---------------- demo flight: ?track=DEMO&key=demo ---------------- */
   if (DEMO) {
-    const stages = ['Awaiting drop-off', 'Checked in', 'Case off', 'Fans and heatsink cleaning', HEADSUP, 'Old paste removed', 'New paste applied', 'Reassembled', 'Exterior cleaning', 'Testing', 'Ready for pickup', 'Landed'];
+    const stages = ['Awaiting drop-off', 'Checked in', 'Case off', 'Fans and heatsink cleaning', 'Old paste removed', 'New paste applied', 'Reassembled', 'Exterior cleaning', 'Testing', 'Ready for pickup', 'Landed'];
     const dm = SKIN[P.get('m')] ? P.get('m') : 'train';
-    const base = { ok: true, label: { train: 'Ticket No. 482', airplane: 'Flight FW482', industrial: 'Work order R-482' }[dm], num: '482', mode: dm, laptop: 'HP Victus 16', services: 'Full bundle', total: '$72', status: 'Active', stages, pnr: 'Old paste removed', note: '', photo: null };
+    const base = { ok: true, label: { train: 'Ticket No. 482', airplane: 'Flight FW482', industrial: 'Work order R-482' }[dm], num: '482', mode: dm, laptop: 'HP Victus 16', services: 'Full bundle', total: '$72', status: 'Active', stages, workStage: 'Case off', note: '', photo: null };
     const box = $('trk-demo-btns'); $('trk-demo').hidden = false;
-    let delay = 0, pnrAt = null, cur = '';
+    const tmr = new Date(); tmr.setDate(tmr.getDate() + 2); tmr.setHours(0, 0, 0, 0);
+    const cancelBy = tmr.toISOString(), startDate = tmr.getFullYear() + '-' + String(tmr.getMonth() + 1).padStart(2, '0') + '-' + String(tmr.getDate()).padStart(2, '0');
     const pick = (s) => {
-      cur = s;
       box.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.textContent === s)));
-      if (s === HEADSUP && !pnrAt) pnrAt = Date.now() + 15 * 60000;
+      const i = stages.indexOf(s), early = i !== -1 && i < stages.indexOf('Case off');
       render({ ...base, stage: s === 'Cancelled' ? 'Awaiting drop-off' : s, status: s === 'Landed' ? 'Landed' : s === 'Cancelled' ? 'Cancelled' : 'Active',
-        pnrAt: pnrAt ? new Date(pnrAt).toISOString() : null, delay,
+        startDate: s === 'Awaiting drop-off' ? null : startDate, cancelBy: s === 'Awaiting drop-off' ? null : cancelBy, canCancel: early,
         note: s === 'Case off' ? 'One screw was stripped, so the case took a little longer. All good now.' : '' });
     };
-    [...stages, 'Cancelled'].forEach(s => { const b = document.createElement('button'); b.type = 'button'; b.textContent = s; b.addEventListener('click', () => pick(s)); box.appendChild(b); });
-    const db = document.createElement('button'); db.type = 'button'; db.textContent = 'Add 10 min delay';
-    db.addEventListener('click', () => { delay += 10; if (pnrAt) pnrAt += 10 * 60000; pick(cur); });
-    box.appendChild(db);
+    [...stages, RETURNED, 'Cancelled'].forEach(s => { const b = document.createElement('button'); b.type = 'button'; b.textContent = s; b.addEventListener('click', () => pick(s)); box.appendChild(b); });
     pick('Fans and heatsink cleaning');
     return;
   }
