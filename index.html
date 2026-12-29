@@ -2505,7 +2505,8 @@
     <div class="grid grid-cols-1 md:grid-cols-12 gap-5">
       <article class="status-card bolted md:col-span-4 p-8 md:p-10 flex flex-col">
         <span class="status-tag absolute top-4 right-6 font-mono text-[11px] text-dim">[ IDLE_STABLE ]</span>
-        <h3 class="wide font-extrabold text-2xl mt-8">Exterior clean</h3>
+        <h3 class="wide font-extrabold text-2xl mt-8">Looks</h3>
+        <p class="svc-sub mt-1 font-mono text-xs text-dim">Exterior clean</p>
         <p class="mt-4 text-dim leading-relaxed flex-1">Full wipe-down of screen, keyboard, ports, and chassis. Looks brand new.</p>
         <div class="rivet-row my-8" aria-hidden="true"></div>
         <div class="flex items-end justify-between gap-4">
@@ -2516,7 +2517,8 @@
 
       <article class="status-card bolted md:col-span-4 p-8 md:p-10 flex flex-col">
         <span class="status-tag absolute top-4 right-6 font-mono text-[11px] text-dim">[ IDLE_STABLE ]</span>
-        <h3 class="wide font-extrabold text-2xl mt-8">Internal clean</h3>
+        <h3 class="wide font-extrabold text-2xl mt-8">Loud but not hot</h3>
+        <p class="svc-sub mt-1 font-mono text-xs text-dim">Internal clean</p>
         <p class="mt-4 text-dim leading-relaxed flex-1">Fans, heatsink, and internal components blown out. Stops overheating and noise.</p>
         <div class="rivet-row my-8" aria-hidden="true"></div>
         <div class="flex items-end justify-between gap-4">
@@ -2527,7 +2529,8 @@
 
       <article class="status-card bolted md:col-span-4 p-8 md:p-10 flex flex-col">
         <span class="status-tag absolute top-4 right-6 font-mono text-[11px] text-dim">[ IDLE_STABLE ]</span>
-        <h3 class="wide font-extrabold text-2xl mt-8">Thermal repaste</h3>
+        <h3 class="wide font-extrabold text-2xl mt-8">Hot</h3>
+        <p class="svc-sub mt-1 font-mono text-xs text-dim">Thermal repaste</p>
         <div class="mt-4 flex-1">
           <p class="text-dim leading-relaxed">Old dried paste replaced with fresh compound, so heat moves off the CPU the way it should.</p>
           <p class="mt-4 font-mono text-xs text-heat leading-relaxed">Repaste only does not include cleaning your fans or the inside. Add Internal clean for that.</p>
@@ -2544,7 +2547,8 @@
         <div aria-hidden="true" class="absolute inset-x-0 top-0 h-[4px] bg-brass"></div>
         <div class="md:col-span-6">
           <div class="inline-block border-2 border-brass px-3 py-1 font-mono text-xs brass-text mb-6">Best value</div>
-          <h3 class="display text-4xl md:text-6xl">Full bundle</h3>
+          <h3 class="display text-4xl md:text-6xl">All 3</h3>
+          <p class="svc-sub mt-2 font-mono text-xs text-dim">Full bundle</p>
           <p class="mt-5 text-dim leading-relaxed max-w-[46ch]">Everything: exterior clean, internal fan clean, and fresh thermal paste. The complete treatment.</p>
         </div>
         <div class="md:col-span-3 flex items-end gap-4">
@@ -2556,7 +2560,7 @@
         </div>
       </article>
 
-      <div class="plate md:col-span-12 p-6 md:p-7 border-heat/50" role="note" aria-label="Warranty warning">
+      <div id="warn-svc" class="plate md:col-span-12 p-6 md:p-7 border-heat/50" role="note" aria-label="Warranty warning">
         <h3 class="font-mono text-sm text-heat">Warning: check your warranty first</h3>
         <p class="mt-3 text-ink font-semibold leading-relaxed max-w-[70ch]">Internal clean, thermal repaste, and the bundle all mean opening your laptop. If your laptop is under a warranty that is voided by opening it, you are responsible for knowing that before you book.</p>
         <p class="mt-3 text-dim leading-relaxed max-w-[70ch]">FW Tech is not responsible for any warranty lost because of service, even if you didn't know the warranty existed. Not sure? Check with the manufacturer first.</p>
@@ -2757,6 +2761,7 @@
     <div class="col-span-12 lg:col-span-5">
       <h2 class="display text-[clamp(2.2rem,5vw,4.6rem)]">Who's doing this</h2>
       <p class="mt-6 text-lg text-ink/85 leading-relaxed max-w-[38ch]">Reyansh Sahani, a 15-year-old high school sophomore in Hoboken. Local pickup and drop-off, no shipping.</p>
+      <p id="vs-line" class="mt-6 text-lg text-ink font-semibold leading-relaxed max-w-[38ch]">With Geek Squad, you don't know who's dealing with your laptop. With me, I am the only person that touches your laptop.</p>
       <p class="mt-6 text-dim leading-relaxed max-w-[40ch]">Before booking, please read the <a href="#terms" class="text-coolant underline underline-offset-4">Terms of Service and Privacy Policy</a>.</p>
       <div class="plate mt-10 p-6 border-heat/50">
         <h3 class="font-mono text-sm text-heat">Not accepted</h3>
@@ -2778,7 +2783,13 @@
       </div>
       <div class="plate p-7">
         <h3 class="wide font-extrabold text-lg">Hardware only</h3>
+        <p class="mt-2 text-ink/85 font-semibold leading-relaxed">I don't do software or Apple devices.</p>
         <p class="mt-2 text-dim leading-relaxed">No software installs, no OS setup. What's listed is what I do. Got a dead or old laptop? Donate it. I'll practice on it so I don't practice on yours.</p>
+      </div>
+      <div class="plate p-7">
+        <h3 class="wide font-extrabold text-lg">Refer a Friend</h3>
+        <p class="mt-2 text-dim leading-relaxed">Know anyone that needs their laptop cleaned? You and the person would get 10% back each.</p>
+        <p class="mt-3 font-mono text-xs text-dim leading-relaxed">Have them put your name in the "What's going on" box when they book. Separate from the bundle discount.</p>
       </div>
     </div>
   </div>
@@ -2794,7 +2805,7 @@
     </div>
 
     <div class="col-span-12 lg:col-span-8 space-y-4">
-      <div class="plate p-6 md:p-7 border-heat/50" role="note" aria-label="Warranty warning">
+      <div id="warn-terms" class="plate p-6 md:p-7 border-heat/50" role="note" aria-label="Warranty warning">
         <h3 class="font-mono text-sm text-heat">Warning: check your warranty first</h3>
         <p class="mt-3 text-ink font-semibold leading-relaxed max-w-[70ch]">If your laptop is under a warranty that is voided by opening it, you are responsible for knowing that before you book.</p>
         <p class="mt-3 text-dim leading-relaxed max-w-[70ch]">Booking and dropping off your laptop means you accept that opening it may void the warranty. FW Tech is not responsible for any warranty lost because of service, even if you didn't know the warranty existed. Not sure? Check with the manufacturer before you book.</p>
@@ -2808,7 +2819,7 @@
       </details>
       <details class="notice plate">
         <summary class="flex items-center justify-between gap-6 p-6 md:p-7"><span class="wide font-extrabold text-lg">2. No hardware upgrades</span><span class="chev display text-2xl brass-text">+</span></summary>
-        <div class="px-6 md:px-7 pb-7 text-dim leading-relaxed max-w-[70ch]"><p>Cleaning and thermal services only. Upgrades are not offered, even if you supply the part.</p></div>
+        <div class="px-6 md:px-7 pb-7 text-dim leading-relaxed max-w-[70ch]"><p>Cleaning and thermal services only, plus replacing a worn part if you approve it (see section 6). Upgrades are not offered, even if you supply the part.</p></div>
       </details>
       <details class="notice plate">
         <summary class="flex items-center justify-between gap-6 p-6 md:p-7"><span class="wide font-extrabold text-lg">3. Pre-existing damage and data privacy</span><span class="chev display text-2xl brass-text">+</span></summary>
@@ -2827,6 +2838,20 @@
         <div class="px-6 md:px-7 pb-7 text-dim leading-relaxed max-w-[70ch]"><p>Before work starts, you can cancel for a full refund. You'll get an email with your start date ahead of time. Reply CANCEL by 11:59 PM the night before. Once work starts, payment is final.</p>
           <p class="mt-3">If FW Tech can't finish the job, you get a full refund, at any point.</p></div>
       </details>
+      <details class="notice plate">
+        <summary class="flex items-center justify-between gap-6 p-6 md:p-7"><span class="wide font-extrabold text-lg">6. Worn parts</span><span class="chev display text-2xl brass-text">+</span></summary>
+        <div class="px-6 md:px-7 pb-7 text-dim leading-relaxed space-y-4 max-w-[70ch]">
+          <p>If a repair needs a specific part (like a worn fan) rather than just cleaning, I'll text you, not email, to confirm, using the phone number from your booking. If you confirm, I order the part and finish the job once it's in. The part's cost plus shipping is added to your total and paid at pickup. Parts usually take 3 days to a week to arrive.</p>
+          <p>If you don't confirm within 3 hours, or didn't leave a phone number, I'll go ahead and just do the original service and leave the broken part alone. No surprise charges, ever.</p>
+          <p>I don't do battery replacements or upgrades, even with your own parts.</p>
+        </div>
+      </details>
+
+      <div id="guarantee" class="plate p-6 md:p-7">
+        <h3 class="font-mono text-sm brass-text">My guarantee</h3>
+        <p class="mt-3 text-ink/85 leading-relaxed max-w-[70ch]">I handle everything myself. If there's a mistake, I'll own it and make it right. My parents are reachable too if you need them.</p>
+        <!-- Add a real stat here once it exists, like "X laptops serviced". Don't invent one. -->
+      </div>
 
       <div class="plate bolted p-7 md:p-9 mt-8 border-brass/50">
         <h3 class="display text-2xl brass-text">The short version</h3>
@@ -2836,6 +2861,7 @@
           <p><span class="text-ink font-semibold">Pricing:</span> same for everyone. Friendship discount is under maintenance.</p>
           <p><span class="text-ink font-semibold">Repaste only:</span> fresh thermal paste, no fan or internal cleaning. Want the fans cleaned too? Book Internal clean.</p>
           <p><span class="text-ink font-semibold">Warranty:</span> opening a laptop can void it. Check before you book.</p>
+          <p><span class="text-ink font-semibold">Worn parts:</span> I text you first. No reply in 3 hours means no part, no extra charge.</p>
           <p><span class="text-ink font-semibold">Refunds:</span> full refund before work starts, or anytime FW Tech can't finish.</p>
         </div>
       </div>
@@ -2843,7 +2869,7 @@
       <div id="privacy" class="plate p-7 md:p-9">
         <h3 class="display text-2xl">Privacy Policy</h3>
         <div class="mt-5 text-dim leading-relaxed space-y-4 max-w-[70ch]">
-          <p>When you contact FW Tech, your name, email, pickup address or meeting spot, and a description of your device's issue may be collected for service purposes. It's kept in a private Google Sheet used only for internal records and tax documentation.</p>
+          <p>When you contact FW Tech, your name, email, phone number (if you give one), pickup address or meeting spot, and a description of your device's issue may be collected for service purposes. It's kept in a private Google Sheet used only for internal records and tax documentation.</p>
           <p>It is never sold, shared, or given to any third party. No marketing lists, no data brokers. Agreeing to the Terms of Service includes this Privacy Policy.</p>
         </div>
       </div>
@@ -2979,6 +3005,10 @@
       <label class="col-span-2 md:col-span-1 text-sm text-dim" data-step="2"><span data-lbl="email">Email</span>
         <input class="field mt-1" name="email" type="email" autocomplete="email" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="email" required placeholder="you@example.com">
         <button type="button" class="email-fix" id="email-fix" hidden></button>
+      </label>
+      <label class="col-span-2 text-sm text-dim book-only" data-step="2"><span>Phone (optional)</span>
+        <input class="field mt-1" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="20" placeholder="(201) 555-0123">
+        <span class="block mt-1 font-mono text-xs text-dim">Only used to text you if your laptop needs a part. See Terms, section 6.</span>
       </label>
       <label class="col-span-2 text-sm text-dim" data-step="2"><span data-lbl="model">Laptop model</span>
         <input class="field mt-1" name="model" type="text" required placeholder="e.g. HP Pavilion 15, 2019">
@@ -3303,21 +3333,21 @@
     $$('#grid-track .status-card').forEach(card => {
       const pickBtn = $('[data-pick]', card); if (!pickBtn) return;
       const k = pickBtn.dataset.pick;
-      const name = txt($('h3', card));
+      const name = txt($('h3', card)), sub = txt($('.svc-sub', card));
       const price = $$('.display', card).map(txt).find(t => t.startsWith('$')) || '';
-      const desc = txt($('p:not(.text-heat)', card));
+      const desc = txt($('p:not(.text-heat):not(.svc-sub)', card));
       if (k === 'bundle') {
         const was = txt($('.line-through', card));
         $('#air-special').innerHTML =
           `<div class="air-special"><div><div class="air-cap" style="color:rgba(255,255,255,.8)">Captain's special: best value</div>
-            <h3>${esc(name)}</h3><p style="margin:6px 0 0;opacity:.9;line-height:1.5">${esc(desc)}</p></div>
+            <h3>${esc(name)}</h3>${sub ? `<div class="air-cap" style="color:rgba(255,255,255,.7);margin-top:2px">${esc(sub)}</div>` : ''}<p style="margin:6px 0 0;opacity:.9;line-height:1.5">${esc(desc)}</p></div>
            <div style="text-align:right"><div class="air-sign" style="font-size:44px">${esc(price)} <s style="font-size:20px;opacity:.7">${esc(was)}</s></div>
            <button type="button" class="air-btn" data-air-pick="bundle" style="margin-top:10px">Choose the bundle</button></div></div>`;
         return;
       }
       const warn = txt($('p.text-heat', card));
       const item = el('div', 'air-menu-item',
-        `<div><h3>${esc(name)}</h3><p class="air-p" style="font-size:16px;margin-top:4px">${esc(desc)}</p></div>
+        `<div><h3>${esc(name)}</h3>${sub ? `<div class="air-cap" style="margin-top:2px">${esc(sub)}</div>` : ''}<p class="air-p" style="font-size:16px;margin-top:4px">${esc(desc)}</p></div>
          <div><div class="air-price">${esc(price)}</div><button type="button" class="air-btn sm ghost" data-air-pick="${k}" style="margin-top:6px">Add</button></div>
          ${warn ? `<p class="air-warn">${esc(warn)}</p>` : ''}`);
       list.appendChild(item);
@@ -3335,22 +3365,30 @@
     const steps = $('#air-steps');
     $$('#how li').forEach((li, i) => steps.appendChild(el('li', '', `<div class="n">Waypoint ${i + 1}</div><h3>${esc(txt($('h3', li)))}</h3><p>${esc(txt($('p', li)))}</p>`)));
 
+    // warranty warning under the menu, same as rail
+    const ws = $('#warn-svc');
+    if (ws) list.after(el('div', 'air-card', `<h3 style="color:#c2410c">${esc(txt($('h3', ws)))}</h3>${$$('p', ws).map(p => `<p class="air-p" style="font-size:16px;margin-top:6px">${esc(txt(p))}</p>`).join('')}`));
+
     // captain + prohibited items
     const aboutP = $$('#about h2 ~ p');
     $('#air-crew-intro').textContent = txt(aboutP[0]);
+    const vs = $('#vs-line');
+    if (vs) $('#air-crew-intro').after(el('p', 'air-p', `<strong>${esc(txt(vs))}</strong>`));
     const crew = $('#air-crew-list');
     $$('#about .plate').forEach(pl => {
       const h = $('h3', pl);
       if (h && h.classList.contains('text-heat')) {
         $('#air-prohibited').innerHTML = `<h3>Prohibited items</h3><p>${esc(txt($('p', pl)))}</p>`;
       } else if (h) {
-        crew.appendChild(el('div', 'air-card', `<h3>${esc(txt(h))}</h3><p>${esc(txt($('p', pl)))}</p>`));
+        crew.appendChild(el('div', 'air-card', `<h3>${esc(txt(h))}</h3>${$$('p', pl).map(p => `<p>${esc(txt(p))}</p>`).join('')}`));
       }
     });
 
     // safety card: one Terms notice per seat row
     $('#air-terms-intro').textContent = txt($('#terms h2 + p'));
     const rows = $('#air-rows');
+    const wt = $('#warn-terms');
+    if (wt) rows.before(el('div', 'air-card', `<h3 style="color:#c2410c">${esc(txt($('h3', wt)))}</h3>${$$('p', wt).map(p => `<p class="air-p" style="font-size:16px;margin-top:6px">${esc(txt(p))}</p>`).join('')}`));
     $$('#terms details.notice').forEach((d, i) => {
       const title = txt($('summary .wide', d)).replace(/^\d+\.\s*/, '');
       const body = $('summary + div', d);
@@ -3367,6 +3405,8 @@
       $('.air-row-body', row).innerHTML = ($('h3 + div', priv) || priv).innerHTML;
       rows.appendChild(row);
     }
+    const gu = $('#guarantee');
+    if (gu) rows.after(el('div', 'air-card', `<h3>${esc(txt($('h3', gu)))}</h3><p class="air-p" style="font-size:16px;margin-top:6px">${esc(txt($('p', gu)))}</p>`));
     const quick = $$('#terms .plate.bolted .grid p');
     $('#air-quickref').innerHTML = quick.map(p => `<p>${p.innerHTML}</p>`).join('');
 
@@ -3712,17 +3752,19 @@
     const tags = $('#ind-tags');
     $$('#grid-track .status-card').forEach((card, i) => {
       const pk = $('[data-pick]', card); if (!pk) return;
-      const k = pk.dataset.pick, name = txt($('h3', card));
+      const k = pk.dataset.pick, name = txt($('h3', card)), sub = txt($('.svc-sub', card));
       const price = $$('.display', card).map(txt).find(t => t.startsWith('$')) || '';
-      const desc = txt($('p:not(.text-heat)', card)), warn = txt($('p.text-heat', card));
+      const desc = txt($('p:not(.text-heat):not(.svc-sub)', card)), warn = txt($('p.text-heat', card));
       const was = k === 'bundle' ? txt($('.line-through', card)) : '';
       tags.appendChild(el('div', 'ind-tag-wrap',
         `<span class="ind-hook"></span><div class="ind-tag${k === 'bundle' ? ' special' : ''}" style="--d:${(-i * 1.3).toFixed(1)}s">
           ${k === 'bundle' ? '<span class="ind-stamp" style="position:absolute;top:10px;right:10px;font-size:12px">Best value</span>' : ''}
-          <h3>${esc(name)}</h3><div class="price">${esc(price)}${was ? ` <s style="font-size:22px;opacity:.6">${esc(was)}</s>` : ''}</div>
+          <h3>${esc(name)}</h3>${sub ? `<p class="ind-mono" style="font-size:11px;opacity:.7;margin:2px 0 0">${esc(sub)}</p>` : ''}<div class="price">${esc(price)}${was ? ` <s style="font-size:22px;opacity:.6">${esc(was)}</s>` : ''}</div>
           <p>${esc(desc)}</p>${warn ? `<p class="warn">${esc(warn)}</p>` : ''}
           <button type="button" class="ind-btn sm" data-ind-pick="${k}">${k === 'bundle' ? 'Engage all' : 'Engage'}</button></div>`));
     });
+    const ws = $('#warn-svc');
+    if (ws) tags.after(el('div', 'ind-contraband', `<h4>${esc(txt($('h3', ws)))}</h4>${$$('p', ws).map(p => `<p class="ind-p" style="font-size:15px">${esc(txt(p))}</p>`).join('')}`));
     document.addEventListener('click', (e) => { const b = e.target.closest('[data-ind-pick]'); if (b && window.FW) window.FW.pick(b.dataset.indPick); });
 
     // map table
@@ -3761,19 +3803,25 @@
 
     // dossier
     $('#ind-file-intro').textContent = txt($$('#about h2 ~ p')[0]);
+    const vs = $('#vs-line');
+    if (vs) $('#ind-file-intro').after(el('p', 'ind-type', `<strong>${esc(txt(vs))}</strong>`));
     const creds = $('#ind-creds');
     $$('#about .plate').forEach(pl => {
       const h = $('h3', pl); if (!h) return;
       if (h.classList.contains('text-heat')) creds.appendChild(el('div', 'ind-contraband', `<h4>Contraband: not accepted</h4><p class="ind-p" style="font-size:15px">${esc(txt($('p', pl)))}</p>`));
-      else creds.appendChild(el('div', 'ind-panel ind-cred', `<h4>${esc(txt(h))}</h4><p>${esc(txt($('p', pl)))}</p>`));
+      else creds.appendChild(el('div', 'ind-panel ind-cred', `<h4>${esc(txt(h))}</h4>${$$('p', pl).map(p => `<p>${esc(txt(p))}</p>`).join('')}`));
     });
 
     // regulations
     $('#ind-regs-intro').textContent = txt($('#terms h2 + p'));
     const regs = $('#ind-regs-list');
+    const wt = $('#warn-terms');
+    if (wt) regs.before(el('div', 'ind-contraband', `<h4>${esc(txt($('h3', wt)))}</h4>${$$('p', wt).map(p => `<p class="ind-p" style="font-size:15px">${esc(txt(p))}</p>`).join('')}`));
     const addReg = (i, title, html) => { const d = el('details', 'ind-reg', `<summary><span class="sec">REG. §${i}</span><h3>${esc(title)}</h3><span class="chev" aria-hidden="true">+</span></summary><div class="ind-reg-body"></div>`); $('.ind-reg-body', d).innerHTML = html; regs.appendChild(d); };
     $$('#terms details.notice').forEach((d, i) => addReg(i + 1, txt($('summary .wide', d)).replace(/^\d+\.\s*/, ''), ($('summary + div', d) || {}).innerHTML || ''));
     const priv = $('#privacy'); if (priv) addReg(regs.children.length + 1, 'Privacy Policy', ($('h3 + div', priv) || priv).innerHTML);
+    const gu = $('#guarantee');
+    if (gu) regs.after(el('div', 'ind-panel ind-cred', `<h4>${esc(txt($('h3', gu)))}</h4><p>${esc(txt($('p', gu)))}</p>`));
     $('#ind-brief').innerHTML = $$('#terms .plate.bolted .grid p').map(p => `<p>${p.innerHTML}</p>`).join('');
 
     // requisition gauge follows the running total
@@ -4526,12 +4574,14 @@
     }
     if (NOT_ACCEPTED.test(form.elements.model.value)) return fail("That model isn't accepted. See the not accepted list in About.", form.elements.model);
     if (!form.elements.agree.checked) return fail('Agree to the Terms of Service to continue.', form.elements.agree);
+    const ph = form.elements.phone ? form.elements.phone.value.replace(/\D/g, '') : '';
+    if (ph && (ph.length < 10 || ph.length > 11)) return fail('Check your phone number, or leave it blank.', form.elements.phone);
 
-    const d = { name: form.elements.name.value.trim(), email: form.elements.email.value.trim(), model: form.elements.model.value.trim(), message: form.elements.message.value.trim(), area: form.elements.area.value, address: form.elements.address.value.trim() };
+    const d = { name: form.elements.name.value.trim(), email: form.elements.email.value.trim(), model: form.elements.model.value.trim(), message: form.elements.message.value.trim(), area: form.elements.area.value, address: form.elements.address.value.trim(), phone: form.elements.phone ? form.elements.phone.value.trim() : '' };
     const subject = `FW Tech booking: ${o.label} ($${o.total}) for ${d.model}`;
     const body = [
       'Hi FW Tech,', '', "I'd like to book a service.", '',
-      `Name: ${d.name}`, `Email: ${d.email}`, `Laptop model: ${d.model}`,
+      `Name: ${d.name}`, `Email: ${d.email}`, `Phone: ${d.phone || '(not given)'}`, `Laptop model: ${d.model}`,
       `Service: ${o.label}`, `Total: $${o.total} (cash at drop-off)`, '',
       `Area: ${d.area}`, `Pickup address or meeting spot: ${d.address}`, '',
       "What's going on:", d.message || '(nothing added)', '',
